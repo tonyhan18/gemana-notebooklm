@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실계좌 운용 전략 (투자 실험실 기록 기준)</title><style>
+:root { --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f9fafb; color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",
+  "Noto Sans KR",sans-serif; line-height:1.75; font-size:16px; }
+.wrap { max-width:900px; margin:0 auto; padding:32px 20px 80px; }
+nav { position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); padding:10px 20px; font-size:14px; z-index:10; }
+nav a { color:var(--muted); text-decoration:none; margin-right:14px; white-space:nowrap; }
+nav a:hover { color:var(--accent); }
+article { background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:36px 40px; margin-top:24px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+h1 { font-size:27px; line-height:1.35; margin:0 0 20px; padding-bottom:14px;
+  border-bottom:2px solid var(--fg); }
+h2 { font-size:21px; margin:36px 0 14px; padding-top:8px; }
+h3 { font-size:17px; margin:26px 0 10px; color:#111827; }
+p { margin:12px 0; }
+ul,ol { padding-left:24px; margin:12px 0; }
+li { margin:6px 0; }
+a { color:var(--accent); text-decoration:none; word-break:break-all; }
+a:hover { text-decoration:underline; }
+table { border-collapse:collapse; width:100%; margin:18px 0; font-size:14px;
+  display:block; overflow-x:auto; }
+th,td { border:1px solid var(--line); padding:8px 10px; text-align:left;
+  vertical-align:top; }
+th { background:#f3f4f6; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fafafa; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; }
+pre { background:#111827; color:#e5e7eb; padding:16px 18px; border-radius:8px;
+  overflow-x:auto; font-size:13.5px; line-height:1.6; }
+pre code { background:none; color:inherit; padding:0; }
+blockquote { margin:16px 0; padding:12px 18px; background:#eff6ff;
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e3a8a; }
+blockquote p { margin:6px 0; }
+hr { border:none; border-top:1px solid var(--line); margin:32px 0; }
+.footer { color:var(--muted); font-size:13px; text-align:center; margin-top:32px; }
+</style></head><body><nav><a href="index.html">목차</a><a href="all.html">전체 1페이지</a><a href="01-catalog.html">카탈로그</a><a href="02-super-ma.html">슈퍼이동평균</a><a href="03-coin-double-ma.html">코인더블이평</a><a href="10-verification.html">실측검증</a></nav><div class="wrap"><article><h1 id="_1">실계좌 운용 전략 (투자 실험실 기록 기준)</h1>
+<p>출처: 네이버 블로그 RSS (https://rss.blog.naver.com/zacra.xml) — 2026-11-28 조회, 최근 50개 글</p>
+<p>게만아는 "2025년 9월 말부터 계좌의 평가금·손익·운용 전략을 매일 공개"한다고 밝히고 있다.
+RSS 제목에 <strong>전략명 + 회차</strong>가 그대로 들어 있어, 실제로 어떤 전략을 돌리는지 확인할 수 있다.</p>
+<hr />
+<h2 id="1">1. 현재 운용 중인 전략 (제목 기준)</h2>
+<table>
+<thead>
+<tr>
+<th>전략</th>
+<th style="text-align: right;">회차</th>
+<th>체크 요일</th>
+<th>성격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>미국 주식 슈퍼 이동평균 자산배분</td>
+<td style="text-align: right;">63차</td>
+<td>금</td>
+<td>대표 주식 전략 (패키지 대표 상품)</td>
+</tr>
+<tr>
+<td>비트코인 업비트 파이썬 자동매매</td>
+<td style="text-align: right;">62차</td>
+<td>목</td>
+<td>코인 현물</td>
+</tr>
+<tr>
+<td>빗썸 비트코인 파이썬 자동매매</td>
+<td style="text-align: right;">62차</td>
+<td>토</td>
+<td>코인 현물 (거래소 분산)</td>
+</tr>
+<tr>
+<td>ISA계좌 파이썬 자동매매</td>
+<td style="text-align: right;">62차</td>
+<td>수</td>
+<td>절세 계좌 운용</td>
+</tr>
+<tr>
+<td>테더(USDT)·유에스디코인(USDC) 스테이블 코인 떨사오팔</td>
+<td style="text-align: right;">62차</td>
+<td>화</td>
+<td>스테이블코인 분할매매</td>
+</tr>
+<tr>
+<td>대표 연금계좌 파이썬 시스템 투자</td>
+<td style="text-align: right;">61차</td>
+<td>일</td>
+<td>연금 계좌</td>
+</tr>
+<tr>
+<td>레버리지 ETF 파이썬 자동매매</td>
+<td style="text-align: right;">56차</td>
+<td>토</td>
+<td>레버리지 ETF</td>
+</tr>
+<tr>
+<td>떨사오팔 스마트 스플릿 자동매매</td>
+<td style="text-align: right;">47차</td>
+<td>목</td>
+<td>분할매매 (스마트 스플릿)</td>
+</tr>
+<tr>
+<td>연금 계좌 섹터 RSI 변동성 돌파</td>
+<td style="text-align: right;">46차</td>
+<td>수</td>
+<td>섹터 로테이션 + 변동성 돌파</td>
+</tr>
+<tr>
+<td>QLD 중심 떨사오팔 스마트 스플릿</td>
+<td style="text-align: right;">44차</td>
+<td>월</td>
+<td>나스닥 2배 레버리지 분할매매</td>
+</tr>
+<tr>
+<td>비트코인·이더리움 안전전략</td>
+<td style="text-align: right;">11차</td>
+<td>화</td>
+<td>코인 방어형 (신규)</td>
+</tr>
+<tr>
+<td>바이낸스 국면돌파 결합전략</td>
+<td style="text-align: right;">2차</td>
+<td>수</td>
+<td>코인 선물/국면 전환 (가장 최근 시작)</td>
+</tr>
+<tr>
+<td>주식 단타 자동매매 봇 5개 대결</td>
+<td style="text-align: right;">12주차</td>
+<td>월</td>
+<td>단타 봇 비교 실험</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">2. 여기서 읽을 수 있는 것</h2>
+<h3 id="1_1">① 전략을 계좌 단위로 분리한다</h3>
+<pre><code>ISA계좌 · 연금계좌 · 일반계좌 · 코인거래소(업비트/빗썸/바이낸스) 를 각각 별도 봇으로 운영
+</code></pre>
+<p>세제 혜택이 다른 계좌를 섞지 않고, 계좌마다 전략을 따로 배정한다.</p>
+<h3 id="2-3">② 같은 전략을 거래소 3곳에 나눠 돌린다</h3>
+<p>비트코인 전략을 업비트·빗썸에서 각각 운용한다. 거래소 리스크 분산 목적.</p>
+<h3 id="3">③ 회차 = 주 단위 체크</h3>
+<p><code>62차</code> ≈ 62주 ≈ <strong>1년 2개월</strong>. 즉 대부분의 전략이 1년 이상 실계좌에서 검증된 상태다.
+가장 최근 시작한 것은 <strong>바이낸스 국면돌파 결합전략(2차)</strong> 이다.</p>
+<h3 id="4-4">④ 전략군이 4개 축으로 나뉜다</h3>
+<table>
+<thead>
+<tr>
+<th>축</th>
+<th>전략</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>장기 자산배분</td>
+<td>슈퍼 이동평균, 스노우 한국형 동적 자산배분</td>
+</tr>
+<tr>
+<td>레버리지·섹터</td>
+<td>레버리지 ETF, 연금 섹터 RSI 변동성 돌파, QLD 중심</td>
+</tr>
+<tr>
+<td>분할매매</td>
+<td>떨사오팔 스마트 스플릿, 스테이블코인 분할</td>
+</tr>
+<tr>
+<td>코인</td>
+<td>업비트/빗썸 BTC, 안전전략, 바이낸스 국면돌파</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3_1">3. 전략 소개 글에서 확인된 전략 (별도 포스팅)</h2>
+<p>RSS에 함께 올라온 전략 설명글:</p>
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>글</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-18</td>
+<td>어떤 시장에서도 양방향으로! 국면 전환 + 15분봉 돌파 코인 파이썬 자동매매 전략</td>
+</tr>
+<tr>
+<td>2026-11-17</td>
+<td>미국S&amp;P500 ETF에 투자하면서 초과 수익을 노리는 정석적인 방법 — 미국지수 핵심위성 전략</td>
+</tr>
+<tr>
+<td>2026-11-10</td>
+<td>코스피 vs 나스닥, 어디에 투자할까? 수익률보다 MDD를 생각한 파이썬 시스템 투자 전략</td>
+</tr>
+<tr>
+<td>2026-11-06</td>
+<td>SOXL 대신 SOXX, USD 자산배분 어때요? 백테스트 결과 공개 및 실전 투자 시작</td>
+</tr>
+<tr>
+<td>2026-11-20</td>
+<td>[유튜브] 코스피 나스닥 단 2개 ETF 전략! 낙폭 -30%를 -15%로 방어한 백테스트</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 관찰 포인트</h2>
+<ul>
+<li><strong>모든 전략이 "낙폭 관리"를 전면에 내세운다.</strong> 수익률보다 MDD를 먼저 본다는 서술이 반복된다.</li>
+<li>전략 수가 많아 보이지만 <strong>축은 4개</strong>이고, 계좌·거래소별로 복제한 것이다.</li>
+<li>실제 계좌 기록을 매일 올리므로, 백테스트 수치와 실운용의 괴리를 스스로 추적할 수 있게 해두었다.</li>
+<li>회차가 높은 전략(60차 이상)은 1년 이상 검증, 낮은 전략(2차)은 최근 시작이다.</li>
+</ul>
+<h2 id="5">5. 주의</h2>
+<ul>
+<li>RSS 제목만으로 판단한 목록이므로, 실제 운용 규칙·비중은 공개되어 있지 않다.</li>
+<li>수익 금액(+23만원, -44만원 등)은 계좌 규모에 따라 의미가 달라진다.</li>
+<li>이 기록은 개인 운용 사례이며, 특정 전략의 독립적 성과나 미래 수익을 보장하지 않는다고 원문에서도 명시하고 있다.</li>
+</ul></article><div class="footer">게만아 공개 자료 정리 · 2026-11-28 · 학습 기록</div></div></body></html>

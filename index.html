@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>게만아(퀀트는 게만아) 공개 자료 정리 — NotebookLM용</title><style>
+:root { --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f9fafb; color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",
+  "Noto Sans KR",sans-serif; line-height:1.75; font-size:16px; }
+.wrap { max-width:900px; margin:0 auto; padding:32px 20px 80px; }
+nav { position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); padding:10px 20px; font-size:14px; z-index:10; }
+nav a { color:var(--muted); text-decoration:none; margin-right:14px; white-space:nowrap; }
+nav a:hover { color:var(--accent); }
+article { background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:36px 40px; margin-top:24px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+h1 { font-size:27px; line-height:1.35; margin:0 0 20px; padding-bottom:14px;
+  border-bottom:2px solid var(--fg); }
+h2 { font-size:21px; margin:36px 0 14px; padding-top:8px; }
+h3 { font-size:17px; margin:26px 0 10px; color:#111827; }
+p { margin:12px 0; }
+ul,ol { padding-left:24px; margin:12px 0; }
+li { margin:6px 0; }
+a { color:var(--accent); text-decoration:none; word-break:break-all; }
+a:hover { text-decoration:underline; }
+table { border-collapse:collapse; width:100%; margin:18px 0; font-size:14px;
+  display:block; overflow-x:auto; }
+th,td { border:1px solid var(--line); padding:8px 10px; text-align:left;
+  vertical-align:top; }
+th { background:#f3f4f6; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fafafa; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; }
+pre { background:#111827; color:#e5e7eb; padding:16px 18px; border-radius:8px;
+  overflow-x:auto; font-size:13.5px; line-height:1.6; }
+pre code { background:none; color:inherit; padding:0; }
+blockquote { margin:16px 0; padding:12px 18px; background:#eff6ff;
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e3a8a; }
+blockquote p { margin:6px 0; }
+hr { border:none; border-top:1px solid var(--line); margin:32px 0; }
+.footer { color:var(--muted); font-size:13px; text-align:center; margin-top:32px; }
+</style></head><body><nav><a href="index.html">목차</a><a href="all.html">전체 1페이지</a><a href="01-catalog.html">카탈로그</a><a href="02-super-ma.html">슈퍼이동평균</a><a href="03-coin-double-ma.html">코인더블이평</a><a href="10-verification.html">실측검증</a></nav><div class="wrap"><article><h1 id="notebooklm">게만아(퀀트는 게만아) 공개 자료 정리 — NotebookLM용</h1>
+<p>수집일: 2026-11-28
+수집 방법: 공개 블로그·유튜브·GitHub Pages·판매 페이지 직접 조회 (유료 콘텐츠 코드는 포함하지 않음)</p>
+<hr />
+<h2 id="_1">이 문서 묶음이 무엇인가</h2>
+<p>게만아가 <strong>공개적으로 설명한</strong> 파이썬 자동매매 전략·시스템 자료를 주제별로 정리한 것이다.
+NotebookLM에 업로드해 "게만아의 전략은 무엇이고, 어떻게 운용되며, 어떤 한계가 있는가"를 질문·요약하기 위한 용도다.</p>
+<hr />
+<h2 id="_2">파일 구성</h2>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_전략카탈로그_110.md</code></td>
+<td>패키지 전략·시스템 110개 전체 목록 (유형·시장·실행주기)</td>
+</tr>
+<tr>
+<td><code>02_슈퍼이동평균_자산배분.md</code></td>
+<td>대표 주식 전략 (구조·V2/V3 백테스트 수치)</td>
+</tr>
+<tr>
+<td><code>03_코인_더블이동평균.md</code></td>
+<td>대표 코인 전략 (구조·공개 백테스트·게이트 실험)</td>
+</tr>
+<tr>
+<td><code>04_무료Starter_코드구조.md</code></td>
+<td>무료 배포 코드의 파일 구성·API 범위·제약</td>
+</tr>
+<tr>
+<td><code>05_실계좌_운용전략.md</code></td>
+<td>그가 실제 계좌에서 돌리는 전략 목록과 운용 차수</td>
+</tr>
+<tr>
+<td><code>06_공개학술전략_정리.md</code></td>
+<td>HAA·BAA·VAA·올웨더·듀얼모멘텀 등 공개 이론과 실측 비교</td>
+</tr>
+<tr>
+<td><code>07_가격_전달_구매경로.md</code></td>
+<td>상품 가격·전달 방식·업그레이드 정책</td>
+</tr>
+<tr>
+<td><code>08_유튜브_콘텐츠목록.md</code></td>
+<td>유튜브 채널 정보와 최근 영상 목록</td>
+</tr>
+<tr>
+<td><code>09_출처_URL.md</code></td>
+<td>모든 원문 링크 (수집 결과·미확인 항목 포함)</td>
+</tr>
+<tr>
+<td><code>10_실측_검증기록.md</code></td>
+<td>같은 규칙을 국내 ETF·코인으로 돌린 실측 수치 전체</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">출처 채널 요약</h2>
+<table>
+<thead>
+<tr>
+<th>채널</th>
+<th>주소</th>
+<th>성격</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>블로그 (네이버)</td>
+<td>blog.naver.com/zacra</td>
+<td>전략 설명·실계좌 일일 기록 (주력)</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>zacra.github.io</td>
+<td>전략 카탈로그, 대표 전략 안내, 공식 가이드</td>
+</tr>
+<tr>
+<td>유튜브</td>
+<td>youtube.com/@게만아</td>
+<td>라이브 Q&amp;A, 전략 소개 영상</td>
+</tr>
+<tr>
+<td>카페 (네이버)</td>
+<td>cafe.naver.com/pythonautogma</td>
+<td>코드 업데이트 이력, 오류 공지</td>
+</tr>
+<tr>
+<td>판매 페이지</td>
+<td>latpeed.com</td>
+<td>패키지·개별 상품 결제</td>
+</tr>
+<tr>
+<td>무료 Starter 신청</td>
+<td>forms.gle/u3Vino5ctxD9cXRQ9</td>
+<td>무료 코드 신청 폼</td>
+</tr>
+</tbody>
+</table>
+<p><strong>인스타그램:</strong> 공개 페이지·블로그·유튜브 소개란에서 인스타그램 링크를 확인하지 못했다 (2026-11-28 기준). 확인되지 않은 계정은 이 문서에 포함하지 않았다.</p>
+<hr />
+<h2 id="_4">이 문서에 없는 것</h2>
+<ul>
+<li>유료 패키지의 실제 소스코드 (구매자에게만 Google Drive로 전달)</li>
+<li>비공개 파라미터 (예: 코인 전략의 하락 추세 게이트 세부 조건)</li>
+<li>실계좌 잔고·수익 금액의 원본 데이터</li>
+</ul>
+<p>즉 <strong>공개된 설명과 공개된 수치까지만</strong> 담았다.</p>
+<hr />
+<h2 id="notebooklm_1">NotebookLM 활용 팁</h2>
+<ol>
+<li><strong>파일별 주제가 다르므로</strong> 질문을 파일 단위로 좁히면 정확도가 올라간다.
+   - "카탈로그에서 코인 선물 전략만 뽑아줘" → <code>01_전략카탈로그_110.md</code>
+   - "슈퍼 이동평균 V3의 백테스트 수치는?" → <code>02_슈퍼이동평균_자산배분.md</code></li>
+<li><strong>수치는 출처와 기간을 함께 물어라.</strong>
+   - "코인 더블 이동평균의 CAGR 31%는 어떤 조건의 수치인가?"</li>
+<li><strong>재구현 결과와 원문 수치를 구분해서 질문하라.</strong>
+   - 원문 수치 = 게만아 공개 값
+   - 실측 수치 = 이 문서 작성자가 같은 규칙으로 다시 돌린 값</li>
+<li>두 값이 다르면 <strong>비공개 파라미터가 있다는 신호</strong>로 해석하면 된다.</li>
+</ol>
+<hr />
+<h2 id="_5">주의</h2>
+<ul>
+<li>이 문서는 학습·연구 기록이며 투자 권유가 아니다.</li>
+<li>모든 백테스트는 과거 데이터 기반이며 미래 성과를 보장하지 않는다.</li>
+<li>수수료·세금·슬리피지 가정에 따라 결과가 크게 달라진다.</li>
+</ul><h2>문서 링크</h2><ul><li><a href="index.html">00_README</a></li><li><a href="01-catalog.html">01_전략카탈로그_110</a></li><li><a href="02-super-ma.html">02_슈퍼이동평균_자산배분</a></li><li><a href="03-coin-double-ma.html">03_코인_더블이동평균</a></li><li><a href="04-free-starter.html">04_무료Starter_코드구조</a></li><li><a href="05-live-strategies.html">05_실계좌_운용전략</a></li><li><a href="06-academic-strategies.html">06_공개학술전략_정리</a></li><li><a href="07-pricing.html">07_가격_전달_구매경로</a></li><li><a href="08-youtube.html">08_유튜브_콘텐츠목록</a></li><li><a href="09-sources.html">09_출처_URL</a></li><li><a href="10-verification.html">10_실측_검증기록</a></li><li><a href="all.html"><b>전체 1페이지 (NotebookLM 단일 소스용)</b></a></li></ul></article><div class="footer">게만아 공개 자료 정리 · 2026-11-28 · 학습 기록</div></div></body></html>

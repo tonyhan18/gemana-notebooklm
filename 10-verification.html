@@ -1,0 +1,477 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실측 검증 기록 (같은 규칙을 국내 ETF·코인으로 돌린 결과)</title><style>
+:root { --fg:#1f2937; --muted:#6b7280; --line:#e5e7eb; --accent:#2563eb; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f9fafb; color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",
+  "Noto Sans KR",sans-serif; line-height:1.75; font-size:16px; }
+.wrap { max-width:900px; margin:0 auto; padding:32px 20px 80px; }
+nav { position:sticky; top:0; background:rgba(255,255,255,.95); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); padding:10px 20px; font-size:14px; z-index:10; }
+nav a { color:var(--muted); text-decoration:none; margin-right:14px; white-space:nowrap; }
+nav a:hover { color:var(--accent); }
+article { background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:36px 40px; margin-top:24px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+h1 { font-size:27px; line-height:1.35; margin:0 0 20px; padding-bottom:14px;
+  border-bottom:2px solid var(--fg); }
+h2 { font-size:21px; margin:36px 0 14px; padding-top:8px; }
+h3 { font-size:17px; margin:26px 0 10px; color:#111827; }
+p { margin:12px 0; }
+ul,ol { padding-left:24px; margin:12px 0; }
+li { margin:6px 0; }
+a { color:var(--accent); text-decoration:none; word-break:break-all; }
+a:hover { text-decoration:underline; }
+table { border-collapse:collapse; width:100%; margin:18px 0; font-size:14px;
+  display:block; overflow-x:auto; }
+th,td { border:1px solid var(--line); padding:8px 10px; text-align:left;
+  vertical-align:top; }
+th { background:#f3f4f6; font-weight:600; white-space:nowrap; }
+tr:nth-child(even) td { background:#fafafa; }
+code { background:#f3f4f6; padding:2px 5px; border-radius:4px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; }
+pre { background:#111827; color:#e5e7eb; padding:16px 18px; border-radius:8px;
+  overflow-x:auto; font-size:13.5px; line-height:1.6; }
+pre code { background:none; color:inherit; padding:0; }
+blockquote { margin:16px 0; padding:12px 18px; background:#eff6ff;
+  border-left:4px solid var(--accent); border-radius:0 8px 8px 0; color:#1e3a8a; }
+blockquote p { margin:6px 0; }
+hr { border:none; border-top:1px solid var(--line); margin:32px 0; }
+.footer { color:var(--muted); font-size:13px; text-align:center; margin-top:32px; }
+</style></head><body><nav><a href="index.html">목차</a><a href="all.html">전체 1페이지</a><a href="01-catalog.html">카탈로그</a><a href="02-super-ma.html">슈퍼이동평균</a><a href="03-coin-double-ma.html">코인더블이평</a><a href="10-verification.html">실측검증</a></nav><div class="wrap"><article><h1 id="etf">실측 검증 기록 (같은 규칙을 국내 ETF·코인으로 돌린 결과)</h1>
+<p>이 문서는 게만아가 공개한 규칙을 <strong>직접 재구현해 측정한 값</strong>이다.
+원문 수치와 구분해서 읽어야 한다. 모든 수치는 스크립트 실행 출력에서만 인용했다.</p>
+<p>측정 환경: 국내상장 ETF 일봉(FinanceDataReader), 2019~2026, 수수료 편도 5bp(주식)·15bp(코인)</p>
+<hr />
+<h2 id="1">1. 변동성 타겟팅 (자체 전략)</h2>
+<pre><code>목표비중 = min(1.0, 15% / σ20)
+위험자산 133690(TIGER 미국나스닥100) / 현금성 153130(KODEX 단기채권)
+</code></pre>
+<p>기간 2019-01-02 ~ 2026-11-26 (1,939거래일)</p>
+<table>
+<thead>
+<tr>
+<th>전략</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">MDD</th>
+<th style="text-align: right;">변동성</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">Calmar</th>
+<th style="text-align: right;">매매</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>133690 단순보유</td>
+<td style="text-align: right;">23.67%</td>
+<td style="text-align: right;">-31.03%</td>
+<td style="text-align: right;">21.38%</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr>
+<td>변동성 타겟팅</td>
+<td style="text-align: right;">20.03%</td>
+<td style="text-align: right;">-22.02%</td>
+<td style="text-align: right;">15.24%</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">127</td>
+</tr>
+<tr>
+<td>+ VAA 카나리 게이트</td>
+<td style="text-align: right;">21.05%</td>
+<td style="text-align: right;">-19.44%</td>
+<td style="text-align: right;">14.21%</td>
+<td style="text-align: right;">1.27</td>
+<td style="text-align: right;">1.08</td>
+<td style="text-align: right;">113</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2">2. 리밸런싱 밴드 최적화</h2>
+<p>매일 목표비중으로 맞추면 1,918거래일 동안 <strong>1,280회 매매</strong>가 발생한다.</p>
+<table>
+<thead>
+<tr>
+<th>밴드</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">MDD</th>
+<th style="text-align: right;">변동성</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">매매횟수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0% (매일)</td>
+<td style="text-align: right;">19.60%</td>
+<td style="text-align: right;">-22.27%</td>
+<td style="text-align: right;">15.17%</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">1,280</td>
+</tr>
+<tr>
+<td>2%</td>
+<td style="text-align: right;">19.64%</td>
+<td style="text-align: right;">-21.89%</td>
+<td style="text-align: right;">15.17%</td>
+<td style="text-align: right;">1.10</td>
+<td style="text-align: right;">520</td>
+</tr>
+<tr>
+<td>5%</td>
+<td style="text-align: right;">19.56%</td>
+<td style="text-align: right;">-21.47%</td>
+<td style="text-align: right;">15.14%</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">248</td>
+</tr>
+<tr>
+<td><strong>10%</strong></td>
+<td style="text-align: right;"><strong>19.92%</strong></td>
+<td style="text-align: right;"><strong>-22.02%</strong></td>
+<td style="text-align: right;"><strong>15.24%</strong></td>
+<td style="text-align: right;"><strong>1.11</strong></td>
+<td style="text-align: right;"><strong>127</strong></td>
+</tr>
+</tbody>
+</table>
+<p>매매 90% 감소, 성과 유지 또는 개선.</p>
+<h2 id="3-vs">3. 연도별 (변동성 타겟팅 vs 게이트)</h2>
+<table>
+<thead>
+<tr>
+<th>전략</th>
+<th style="text-align: right;">2019</th>
+<th style="text-align: right;">2020</th>
+<th style="text-align: right;">2021</th>
+<th style="text-align: right;">2022</th>
+<th style="text-align: right;">2023</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>변동성만</td>
+<td style="text-align: right;">31.3</td>
+<td style="text-align: right;">21.2</td>
+<td style="text-align: right;">37.6</td>
+<td style="text-align: right;">-20.6</td>
+<td style="text-align: right;">49.4</td>
+<td style="text-align: right;">33.2</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">7.2</td>
+</tr>
+<tr>
+<td>게이트</td>
+<td style="text-align: right;">31.3</td>
+<td style="text-align: right;">18.2</td>
+<td style="text-align: right;">37.6</td>
+<td style="text-align: right;">-18.0</td>
+<td style="text-align: right;">50.0</td>
+<td style="text-align: right;">33.2</td>
+<td style="text-align: right;">9.9</td>
+<td style="text-align: right;">13.0</td>
+</tr>
+<tr>
+<td>133690 보유</td>
+<td style="text-align: right;">46.1</td>
+<td style="text-align: right;">37.2</td>
+<td style="text-align: right;">40.6</td>
+<td style="text-align: right;">-29.6</td>
+<td style="text-align: right;">59.9</td>
+<td style="text-align: right;">42.2</td>
+<td style="text-align: right;">18.6</td>
+<td style="text-align: right;">-3.5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">4. 슈퍼 이동평균 재구현</h2>
+<pre><code>자산별 4신호(20·60·120일선 + 60&gt;120) 찬성 비율 = 비중, 나머지 현금
+주 1회 점검 + 5%p 밴드
+대상: 133690 / 360750 / 305080 / 132030 (2020-08~2026-11)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>비용 가정</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">MDD</th>
+<th style="text-align: right;">Sharpe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05%</td>
+<td style="text-align: right;">10.00%</td>
+<td style="text-align: right;">-16.86%</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td><strong>0.25% (원문과 동일)</strong></td>
+<td style="text-align: right;"><strong>7.38%</strong></td>
+<td style="text-align: right;"><strong>-20.53%</strong></td>
+<td style="text-align: right;"><strong>0.42</strong></td>
+</tr>
+<tr>
+<td>원문 V3 (2007~2026, 0.25%)</td>
+<td style="text-align: right;">7.5%</td>
+<td style="text-align: right;">-22.0%</td>
+<td style="text-align: right;">-</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5">5. 코인 더블 이동평균 재구현</h2>
+<pre><code>FAST 500일 / SLOW 1800일 최적 조합(Calmar 최대), 50:50, 동일비중
+대상 BTC·ETH·XRP, 2019~2026, 편도 0.15%
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">MDD</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">Calmar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>단순보유(동일비중)</td>
+<td style="text-align: right;">44.76%</td>
+<td style="text-align: right;">-73.44%</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+<tr>
+<td>더블이동평균 재구현</td>
+<td style="text-align: right;">37.01%</td>
+<td style="text-align: right;">-43.87%</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">0.84</td>
+</tr>
+<tr>
+<td><strong>원문 New</strong></td>
+<td style="text-align: right;"><strong>31%</strong></td>
+<td style="text-align: right;"><strong>-14%</strong></td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;"><strong>2.2</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="11-14">게이트 11종 비교 (원문 -14% 추격)</h3>
+<table>
+<thead>
+<tr>
+<th>게이트</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">MDD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>없음</td>
+<td style="text-align: right;">30.8%</td>
+<td style="text-align: right;">-58.6%</td>
+</tr>
+<tr>
+<td>BTC &lt; 200일선</td>
+<td style="text-align: right;">36.9%</td>
+<td style="text-align: right;">-43.9%</td>
+</tr>
+<tr>
+<td>20일선 &lt; 60일선</td>
+<td style="text-align: right;"><strong>40.6%</strong></td>
+<td style="text-align: right;"><strong>-40.4%</strong></td>
+</tr>
+<tr>
+<td>BTC 12M 모멘텀</td>
+<td style="text-align: right;">27.4%</td>
+<td style="text-align: right;">-58.6%</td>
+</tr>
+<tr>
+<td>200일선 + 모멘텀</td>
+<td style="text-align: right;">33.0%</td>
+<td style="text-align: right;">-58.6%</td>
+</tr>
+<tr>
+<td>코인별 200일선</td>
+<td style="text-align: right;">24.8%</td>
+<td style="text-align: right;">-60.3%</td>
+</tr>
+<tr>
+<td>코인별 + BTC</td>
+<td style="text-align: right;">30.9%</td>
+<td style="text-align: right;">-45.1%</td>
+</tr>
+<tr>
+<td>변동성 게이트</td>
+<td style="text-align: right;">29.8%</td>
+<td style="text-align: right;">-51.1%</td>
+</tr>
+<tr>
+<td>코인별 + 변동성</td>
+<td style="text-align: right;">29.2%</td>
+<td style="text-align: right;">-50.3%</td>
+</tr>
+<tr>
+<td>자산곡선 100일선</td>
+<td style="text-align: right;">3.2%</td>
+<td style="text-align: right;">-40.0%</td>
+</tr>
+</tbody>
+</table>
+<p>최고 방어 -40.4%. <strong>원문 -14%는 재현되지 않았다.</strong></p>
+<h2 id="6-5-etf">6. 공개 학술 전략 5종 (국내 ETF, 월간)</h2>
+<table>
+<thead>
+<tr>
+<th>전략</th>
+<th style="text-align: right;">CAGR</th>
+<th style="text-align: right;">MDD</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">Calmar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S&amp;P500 보유</td>
+<td style="text-align: right;">15.51%</td>
+<td style="text-align: right;">-15.45%</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>QQQ 보유</td>
+<td style="text-align: right;">21.51%</td>
+<td style="text-align: right;">-30.49%</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.71</td>
+</tr>
+<tr>
+<td>VAA-G4</td>
+<td style="text-align: right;">6.57%</td>
+<td style="text-align: right;">-11.66%</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr>
+<td>HAA</td>
+<td style="text-align: right;">7.59%</td>
+<td style="text-align: right;">-14.30%</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.53</td>
+</tr>
+<tr>
+<td>BAA (근사)</td>
+<td style="text-align: right;">7.62%</td>
+<td style="text-align: right;">-21.12%</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td>올웨더</td>
+<td style="text-align: right;">5.51%</td>
+<td style="text-align: right;">-17.30%</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.32</td>
+</tr>
+<tr>
+<td>GEM</td>
+<td style="text-align: right;">5.90%</td>
+<td style="text-align: right;">-19.84%</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.30</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-starter">7. 무료 Starter 기본 포트폴리오 백테스트</h2>
+<p>게만아 예시 포트폴리오(8개 ETF, 동일비중 12.5%, 연간 리밸런싱, 수수료 0.25%)</p>
+<pre><code>기간: 2018-08-30 ~ 2026-11-24
+초기 10,000,000원 → 최종 20,635,997원
+수익률 +106.36% / CAGR 9.2% / MDD -17.52%
+</code></pre>
+<p>효율적 투자선(Sharpe 최대화) 결과: 기대수익률 11.28%, 변동성 8.71%, Sharpe 0.950</p>
+<h2 id="8-2026-11-26">8. 진입 판단 (2026-11-26 기준)</h2>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th style="text-align: right;">종가</th>
+<th style="text-align: right;">추세신호</th>
+<th style="text-align: right;">σ20</th>
+<th style="text-align: right;">고점대비</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US100 선물 (NQ=F)</td>
+<td style="text-align: right;">26,516</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">47.1%</td>
+<td style="text-align: right;">-15.8%</td>
+<td>보류</td>
+</tr>
+<tr>
+<td>나스닥100 현물</td>
+<td style="text-align: right;">26,047</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">47.0%</td>
+<td style="text-align: right;">-</td>
+<td>보류</td>
+</tr>
+<tr>
+<td>반도체 (SOXX)</td>
+<td style="text-align: right;">127.98</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;"><strong>99.2%</strong></td>
+<td style="text-align: right;">-41.4%</td>
+<td>보류</td>
+</tr>
+<tr>
+<td>필라델피아 반도체 (^SOX)</td>
+<td style="text-align: right;">8,774</td>
+<td style="text-align: right;">0/4</td>
+<td style="text-align: right;">98.0%</td>
+<td style="text-align: right;">-40.0%</td>
+<td>보류</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_1">정리: 재현이 되는 것과 안 되는 것</h2>
+<table>
+<thead>
+<tr>
+<th>대상</th>
+<th>재현 여부</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>슈퍼 이동평균 (주식)</td>
+<td>✅ 근접</td>
+<td>7.38% / -20.5% vs 원문 7.5% / -22.0%</td>
+</tr>
+<tr>
+<td>무료 Starter 백테스트</td>
+<td>✅ 동작</td>
+<td>8개 ETF 8년 CAGR 9.2%</td>
+</tr>
+<tr>
+<td>코인 더블 이평 (수익 엔진)</td>
+<td>✅ 근접</td>
+<td>37% vs 원문 31%</td>
+</tr>
+<tr>
+<td>코인 더블 이평 (낙폭 관리)</td>
+<td>❌ 미재현</td>
+<td>-43.9% vs 원문 -14%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>결론: 공개 설명으로 재현되는 것은 구조이고, 재현되지 않는 것은 리스크 규칙이다.</strong></p></article><div class="footer">게만아 공개 자료 정리 · 2026-11-28 · 학습 기록</div></div></body></html>
